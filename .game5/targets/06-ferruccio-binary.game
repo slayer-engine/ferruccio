@@ -1,0 +1,1 @@
+ferruccio-binary . :: /bin/sh scripts/build-native.sh

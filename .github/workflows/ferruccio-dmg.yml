@@ -1,0 +1,128 @@
+name: Ferruccio Apple silicon build
+
+on:
+  # run by hand, it builds the branch it is run on; given a tag, it builds
+  # that tag's code and attaches the image to that tag's release
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: release tag to build and attach to, such as v0.1.6
+        required: false
+        type: string
+      assets_ref:
+        description: assets branch, tag or commit to build with
+        required: false
+        default: main
+        type: string
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    runs-on: macos-15
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    # the runner's temp folder is not known at the job's level, so the two
+    # folders under it are set by the first step, for the steps after it
+    env:
+      GOMAXPROCS: 2
+    defaults:
+      run:
+        # ferruccio's own checkout; the other parts are beside it in engine/
+        working-directory: engine/ferruccio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref }}
+          path: engine/ferruccio
+      # the build reads slayer, azazel, manufactory and assets from beside ferruccio,
+      # and they need the rest of the parts. these steps need read access to
+      # every repository in slayer-engine.
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/slayer
+          path: engine/slayer
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/azazel
+          path: engine/azazel
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/manufactory
+          path: engine/manufactory
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/scrith
+          path: engine/scrith
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/ninjafilm
+          path: engine/ninjafilm
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/omnipositor
+          path: engine/omnipositor
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/typography
+          path: engine/typography
+      - uses: actions/checkout@v4
+        with:
+          repository: slayer-engine/assets
+          ref: ${{ inputs.assets_ref || 'main' }}
+          path: engine/assets
+      - name: Name the sets folder
+        working-directory: ${{ github.workspace }}
+        run: echo "SLAYER_SETS=$GITHUB_WORKSPACE/engine/assets/sets" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      # the parts are modules side by side; a workspace file joins them
+      - name: Join the parts in a workspace
+        working-directory: ${{ github.workspace }}/engine
+        run: |
+          go work init ./ferruccio ./ferruccio/native ./slayer ./slayer/door \
+            ./slayer/improv ./slayer/sets ./slayer/tools ./azazel \
+            ./manufactory ./scrith ./ninjafilm ./omnipositor ./typography \
+            ./assets/icons ./assets/oakland ./assets/rigs
+          echo "GOWORK=$GITHUB_WORKSPACE/engine/go.work" >> "$GITHUB_ENV"
+      - name: Configure Game
+        run: |
+          GAME_HOME="$RUNNER_TEMP/ferruccio-game-home"
+          SLAYER_CACHE="$RUNNER_TEMP/slayer-cache"
+          mkdir -p "$SLAYER_CACHE" "$GAME_HOME/.config/game"
+          printf 'set SLAYER_CACHE %s\n' "$SLAYER_CACHE" > "$GAME_HOME/.config/game/config"
+          printf 'GAME_HOME=%s\nSLAYER_CACHE=%s\n' "$GAME_HOME" "$SLAYER_CACHE" >> "$GITHUB_ENV"
+      # the citation shelf is not in the dist and cannot be fetched here.
+      # the release was verified against it before it was tagged.
+      # scripts/build-dmg.sh builds the game slayer pins and runs the build.
+      - name: Build the disk image
+        run: |
+          sh scripts/build-dmg.sh
+      - name: Show the build logs
+        if: failure()
+        run: tail -n 40 bin/*.log
+      - name: Check the image and bundled executables
+        run: |
+          sh scripts/check-dmg.sh bin/Ferruccio.dmg "$RUNNER_TEMP/ferruccio-image"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ferruccio-apple-silicon-${{ github.sha }}
+          path: |
+            engine/ferruccio/bin/Ferruccio.dmg
+            engine/ferruccio/bin/Ferruccio.dmg.sha256
+          if-no-files-found: error
+      - name: Attach the image to the release
+        if: github.event_name == 'release' || inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          gh release upload "$TAG" bin/Ferruccio.dmg bin/Ferruccio.dmg.sha256 \
+            --repo "$GITHUB_REPOSITORY" --clobber

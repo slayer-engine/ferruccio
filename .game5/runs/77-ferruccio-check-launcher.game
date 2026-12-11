@@ -1,0 +1,2 @@
+ferruccio-check-launcher . :: /bin/sh scripts/patch-gogpu.sh
+ferruccio-check-launcher native :: env CGO_ENABLED=0 go test -count=1 -run TestLaunch ./cmd/ferruccio

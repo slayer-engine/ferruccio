@@ -1,0 +1,3 @@
+ferruccio-package . :: /bin/sh scripts/bundle-gogpu.sh
+# bundle_native is the name the old root .game gave the same script.
+bundle_native . :: /bin/sh scripts/bundle-gogpu.sh

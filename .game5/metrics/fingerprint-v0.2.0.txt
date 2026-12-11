@@ -1,0 +1,38 @@
+fingerprint 2
+commit 10886a997aa650e6aa744c4b77d0c98476241277
+tree af60ab3fd3a4362928e53b5fa6adc1089af034b8
+dirty false
+package internal/assets code 48 tests 78 statements 15 covered 12 coverage 80.0 declared 3 packages-passed 1
+package internal/capture code 44 tests 70 statements 23 covered 17 coverage 73.9 declared 3 packages-passed 1
+package internal/draft code 2151 tests 2515 statements 1113 covered 888 coverage 79.8 declared 89 packages-passed 1
+package internal/preview code 2824 tests 3798 statements 1342 covered 1112 coverage 82.9 declared 127 packages-passed 1
+package native/cmd/ferruccio code 1970 tests 1732 statements 1036 covered 351 coverage 33.9 declared 65 packages-passed 1
+package native/cmd/ferruccio-stage code 135 tests 385 statements 53 covered 42 coverage 79.2 declared 11 packages-passed 1
+package native/internal/appearance code 815 tests 409 statements 336 covered 233 coverage 69.3 declared 9 packages-passed 1
+package native/internal/editor code 782 tests 490 statements 424 covered 332 coverage 78.3 declared 16 packages-passed 1
+package native/internal/headless code 114 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
+package native/internal/look code 425 tests 293 statements 163 covered 148 coverage 90.8 declared 15 packages-passed 1
+package native/internal/picking code 163 tests 220 statements 85 covered 73 coverage 85.9 declared 9 packages-passed 1
+package native/internal/processmetrics code 127 tests 117 statements 1 covered 0 coverage 0.0 declared 3 packages-passed 0
+package native/internal/settings code 463 tests 354 statements 133 covered 123 coverage 92.5 declared 25 packages-passed 1
+package native/internal/stagewire code 952 tests 532 statements 481 covered 380 coverage 79.0 declared 17 packages-passed 1
+package native/internal/workingview code 1464 tests 1221 statements 739 covered 151 coverage 20.4 declared 32 packages-passed 1
+package native/internal/workspace code 10747 tests 14162 statements 5723 covered 4615 coverage 80.6 declared 363 packages-passed 1
+total code 23224 tests 26376 statements 11667 covered 8477 coverage 72.7 declared 787 packages-passed 14 packages 16
+sha256 bd10dad82244e6ec6574329b42d6c44ce2f62ce4d5f4541af1dc555445d9a249
+
+unhashed
+timing internal/assets (cached)
+timing internal/capture (cached)
+timing internal/draft (cached)
+timing internal/preview (cached)
+timing native/cmd/ferruccio 12.285s
+timing native/cmd/ferruccio-stage 11.517s
+timing native/internal/appearance (cached)
+timing native/internal/editor (cached)
+timing native/internal/look (cached)
+timing native/internal/picking (cached)
+timing native/internal/settings (cached)
+timing native/internal/stagewire (cached)
+timing native/internal/workingview (cached)
+timing native/internal/workspace (cached)

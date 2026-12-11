@@ -1,0 +1,3 @@
+# generated mocks, each from the interface it stands in for. mockgen is
+# pinned as a tool in the workspace's modules, so this runs in the workspace.
+mocks native :: go tool mockgen -write_package_comment=false -source=cmd/ferruccio/proof_stop.go -destination=cmd/ferruccio/proof_stop_mock_test.go -package=main -mock_names=proofPreview=MockProofPreview

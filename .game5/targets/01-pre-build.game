@@ -1,0 +1,4 @@
+# native's go.mod replaces gogpu with a patched copy that git ignores.
+# game vets and tests every module, native among them, so the copy is made
+# first, as native's own runs (76, 77) make it.
+pre-build . :: /bin/sh scripts/patch-gogpu.sh
