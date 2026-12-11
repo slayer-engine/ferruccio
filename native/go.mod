@@ -13,7 +13,7 @@ require (
 	github.com/janearc/libtheme-css v0.4.6
 	github.com/janearc/puzzlemouth v0.1.7
 	github.com/slayer-engine/assets/oakland v0.2.0
-	github.com/slayer-engine/ferruccio v0.0.0-20261211095818-2b1cdea158a2
+	github.com/slayer-engine/ferruccio v0.2.0
 	github.com/slayer-engine/manufactory v0.2.0
 	github.com/slayer-engine/ninjafilm v0.2.0
 	github.com/slayer-engine/scrith v0.2.0
